@@ -76,3 +76,7 @@ HTML survives but scripts, frames and `javascript:` URLs do not. Math and diagra
 placeholders and hydrated afterwards by dynamically imported modules, which is why a document without math
 or diagrams never pays for them. Local images resolve through Tauri's asset protocol, so relative paths in
 a document work as written.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).

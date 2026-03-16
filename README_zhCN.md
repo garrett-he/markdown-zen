@@ -70,3 +70,7 @@ open "target/release/bundle/macos/Markdown Zen.app"
 `markdown-it` 在 webview 里把 Markdown 渲染成 HTML，结果先经过 sanitise 再进 DOM，所以原始 HTML 能留下，
 脚本、frame 和 `javascript:` URL 不会。公式与图表先输出占位符，随后由动态 import 的模块补齐，因此不含
 公式和图表的文档不会为它们付出代价。本地图片走 Tauri 的 asset protocol，文档里的相对路径照原样就能用。
+
+## 许可证
+
+基于 MIT 许可发布，详见 [LICENSE](LICENSE)。
