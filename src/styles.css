@@ -13,7 +13,6 @@
   --danger-bg: rgba(160, 58, 58, 0.05);
   --danger-border: rgba(160, 58, 58, 0.18);
   --scroll: rgba(0, 0, 0, 0.16);
-  --scroll-hover: rgba(0, 0, 0, 0.28);
 
   --hl-comment: #9a9d9f;
   --hl-keyword: #8a5a9e;
@@ -43,7 +42,6 @@
     --danger-bg: rgba(224, 146, 146, 0.06);
     --danger-border: rgba(224, 146, 146, 0.2);
     --scroll: rgba(255, 255, 255, 0.18);
-    --scroll-hover: rgba(255, 255, 255, 0.3);
 
     --hl-comment: #6c6f73;
     --hl-keyword: #c9a0dc;
@@ -540,7 +538,7 @@ body {
   font-size: 14px;
 }
 
-/* Scrollbars stay invisible until the pointer is over the scroller or it is moving. */
+/* Scrollbars exist only while a scroller is actually moving: no permanent gutter, no hover reveal. */
 ::-webkit-scrollbar {
   width: 11px;
   height: 11px;
@@ -553,18 +551,8 @@ body {
   background-clip: content-box;
 }
 
-.content:hover::-webkit-scrollbar-thumb,
-.content.is-scrolling::-webkit-scrollbar-thumb,
-.article pre:hover::-webkit-scrollbar-thumb,
-.article table:hover::-webkit-scrollbar-thumb,
-.mermaid-rendered:hover::-webkit-scrollbar-thumb {
+.is-scrolling::-webkit-scrollbar-thumb {
   background: var(--scroll);
-  background-clip: content-box;
-}
-
-.content::-webkit-scrollbar-thumb:hover,
-.article pre::-webkit-scrollbar-thumb:hover {
-  background: var(--scroll-hover);
   background-clip: content-box;
 }
 

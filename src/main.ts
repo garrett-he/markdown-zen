@@ -70,16 +70,31 @@ window.addEventListener('blur', () => {
 toolbar.addEventListener('focusin', pinChrome)
 toolbar.addEventListener('focusout', () => scheduleHideChrome(400))
 
-// Reveal the scrollbar only while the view is actually moving.
-let scrollTimer = 0
-content.addEventListener(
+// A scrollbar only exists while its scroller moves. Capturing scroll on the article covers the
+// nested scrollers (code blocks, wide tables) that scroll events would not otherwise reach.
+const scrollTimers = new WeakMap<Element, number>()
+
+function markScrolling(element: Element): void {
+  element.classList.add('is-scrolling')
+  const pending = scrollTimers.get(element)
+  if (pending) window.clearTimeout(pending)
+  scrollTimers.set(
+    element,
+    window.setTimeout(() => {
+      element.classList.remove('is-scrolling')
+      scrollTimers.delete(element)
+    }, 700),
+  )
+}
+
+content.addEventListener('scroll', () => markScrolling(content), { passive: true })
+article.addEventListener(
   'scroll',
-  () => {
-    content.classList.add('is-scrolling')
-    window.clearTimeout(scrollTimer)
-    scrollTimer = window.setTimeout(() => content.classList.remove('is-scrolling'), 700)
+  (event) => {
+    const target = event.target
+    if (target instanceof HTMLElement && target !== article) markScrolling(target)
   },
-  { passive: true },
+  { capture: true, passive: true },
 )
 
 function resolveImages(root: HTMLElement, baseDir: string): void {

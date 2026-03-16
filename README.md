@@ -34,7 +34,7 @@ The interface is built as a zen reading mode. Nothing persists except the text.
   title, so nothing is lost when the toolbar hides.
 - **A measured column.** 704px wide at 16px with 1.78 line height, headings without rules, tables reduced to
   hairline rows and a 44px centred thematic break.
-- **Invisible scrollbars.** Scrollbars appear only while a scroller is hovered or moving.
+- **Scrollbars on demand.** A scrollbar exists only while its scroller is moving; hovering the text never reveals one.
 - **Calm colour.** Six restrained syntax colours instead of a rainbow, and a palette that follows the system
   light or dark appearance — the Mermaid theme follows it too.
 - **Fast to open.** A plain document never loads KaTeX, Mermaid or highlight.js.
