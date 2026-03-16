@@ -1,5 +1,7 @@
 # Markdown Zen
 
+**English** · [简体中文](README_zhCN.md)
+
 **A quiet, read-only Markdown viewer for the desktop.** Open a file, read it, close it.
 
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
