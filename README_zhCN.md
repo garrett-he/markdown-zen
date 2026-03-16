@@ -7,6 +7,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/Rust-1.77+-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)](https://www.apple.com/macos)
+[![Homebrew Cask](https://img.shields.io/badge/Homebrew-cask-FBB040?logo=homebrew&logoColor=white)](https://github.com/garrett-he/homebrew-tap)
 
 大多数 Markdown 应用本质上是编辑器顺手带了个预览。Markdown Zen 正好相反：没有编辑器，没有侧边栏，
 没有插件系统，也没有保存按钮——只有文档本身，摊在一个不打扰你的页面上，界面元素全部退场，只在你去够它
@@ -40,7 +41,16 @@
 
 ## 安装
 
-从源码构建，需要 Node 20.19+ 与 Rust 工具链。
+```bash
+brew install --cask garrett-he/tap/markdown-zen
+```
+
+cask 定义在 [garrett-he/homebrew-tap](https://github.com/garrett-he/homebrew-tap)。也可以从
+[Releases](https://github.com/garrett-he/markdown-zen/releases) 下载 `.dmg`，把应用拖进「应用程序」。
+
+### 从源码构建
+
+需要 Node 20.19+ 与 Rust 工具链。
 
 ```bash
 npm install

@@ -7,6 +7,7 @@
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/Rust-1.77+-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)](https://www.apple.com/macos)
+[![Homebrew Cask](https://img.shields.io/badge/Homebrew-cask-FBB040?logo=homebrew&logoColor=white)](https://github.com/garrett-he/homebrew-tap)
 
 Most Markdown apps are editors that happen to render a preview. Markdown Zen is the opposite. It has no
 editor, no sidebar, no plugin system and no save button — just the document, laid out on a page that stays
@@ -43,7 +44,17 @@ The interface is built as a zen reading mode. Nothing persists except the text.
 
 ## Install
 
-Build from source. Node 20.19+ and a Rust toolchain are required.
+```bash
+brew install --cask garrett-he/tap/markdown-zen
+```
+
+The cask lives in [garrett-he/homebrew-tap](https://github.com/garrett-he/homebrew-tap). You can also grab
+the `.dmg` from [Releases](https://github.com/garrett-he/markdown-zen/releases) and drag the app into
+`/Applications`.
+
+### From source
+
+Node 20.19+ and a Rust toolchain are required.
 
 ```bash
 npm install
