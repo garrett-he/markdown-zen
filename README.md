@@ -15,6 +15,8 @@ out of the way, with every piece of chrome fading back in only when you reach fo
 The shell is Tauri 2 and Rust; rendering is markdown-it. KaTeX, Mermaid and highlight.js load only when a
 document actually needs them.
 
+![Markdown Zen rendering this README](images/screenshot.png)
+
 ## Features
 
 - CommonMark + GFM: tables, task lists, strikethrough, autolinks and footnotes

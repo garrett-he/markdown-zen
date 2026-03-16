@@ -15,6 +15,8 @@
 外壳是 Tauri 2 与 Rust，渲染是 markdown-it。KaTeX、Mermaid 和 highlight.js 只在文档真的用到它们时
 才加载。
 
+![Markdown Zen 打开这份 README 的样子](images/screenshot.png)
+
 ## 特性
 
 - CommonMark + GFM：表格、任务列表、删除线、自动链接、脚注
