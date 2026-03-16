@@ -22,6 +22,7 @@ document actually needs them.
 - `$inline$` and `$$block$$` math through KaTeX
 - `mermaid` code blocks rendered as diagrams with Mermaid 12
 - Heading anchors, raw HTML and relative local images
+- Relative links between local Markdown files open in place, with back navigation
 - Read-only by design: external links open in the system browser
 
 ## Design
@@ -64,6 +65,7 @@ Drag a file onto the window, or use the buttons and shortcuts below.
 | --- | --- |
 | `⌘O` / `Ctrl+O` | Open a file |
 | `⌘R` / `Ctrl+R` | Reload the current file |
+| `⌘[` / `Alt+←` | Go back to the previous document |
 
 ## How it works
 

@@ -22,6 +22,7 @@
 - `$行内$` 与 `$$块级$$` 公式，由 KaTeX 渲染
 - `mermaid` 代码块渲染为图表（Mermaid 12）
 - 标题锚点、原始 HTML、相对路径的本地图片
+- 本地 Markdown 之间的相对链接原地打开，可回退
 - 天生只读：外部链接交给系统浏览器
 
 ## 设计
@@ -60,6 +61,7 @@ open "target/release/bundle/macos/Markdown Zen.app"
 | --- | --- |
 | `⌘O` / `Ctrl+O` | 打开文件 |
 | `⌘R` / `Ctrl+R` | 重新载入当前文件 |
+| `⌘[` / `Alt+←` | 回到上一篇文档 |
 
 ## 实现
 

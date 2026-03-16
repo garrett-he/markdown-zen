@@ -23,10 +23,15 @@ const empty = document.querySelector<HTMLElement>('#empty')!
 const toolbar = document.querySelector<HTMLElement>('.toolbar')!
 const fileName = document.querySelector<HTMLElement>('#file-name')!
 const reloadButton = document.querySelector<HTMLButtonElement>('#reload-btn')!
+const backButton = document.querySelector<HTMLButtonElement>('#back-btn')!
 const dropOverlay = document.querySelector<HTMLElement>('#drop-overlay')!
 
 let currentPath: string | null = null
+let currentBaseDir = ''
 let generation = 0
+
+/** Documents reached by following a link, so `⌘[` can walk back through them. */
+const history: string[] = []
 
 // The toolbar is chrome, not layout: it fades in near the top edge and gets out of the way again.
 const CHROME_ZONE = 64
@@ -105,7 +110,7 @@ function showError(message: string): void {
   empty.hidden = true
 }
 
-async function openFile(path: string): Promise<void> {
+async function openFile(path: string, anchor = ''): Promise<void> {
   const token = ++generation
   try {
     const doc = await invoke<MarkdownDocument>('read_markdown', { path })
@@ -125,14 +130,60 @@ async function openFile(path: string): Promise<void> {
     document.title = doc.name
     void getCurrentWindow().setTitle(`${doc.name} — Markdown Zen`)
     currentPath = path
+    currentBaseDir = doc.baseDir
     content.scrollTop = 0
 
-    const scrollBefore = content.scrollTop
     await enhance(article, extras)
-    if (token === generation) content.scrollTop = scrollBefore
+    if (token !== generation) return
+    if (anchor) scrollToAnchor(anchor)
+    else content.scrollTop = 0
   } catch (error) {
     showError(error instanceof Error ? error.message : String(error))
   }
+}
+
+/** Resolves `target` against the directory of the current document, collapsing `.` and `..`. */
+function resolveRelativePath(baseDir: string, target: string): string {
+  const separator = baseDir.includes('\\') ? '\\' : '/'
+  const merged =
+    target.startsWith('/') || /^[A-Za-z]:[\\/]/.test(target)
+      ? target
+      : `${baseDir}${separator}${target}`
+  const parts: string[] = []
+  for (const segment of merged.split(/[\\/]/)) {
+    if (!segment || segment === '.') continue
+    if (segment === '..') {
+      parts.pop()
+      continue
+    }
+    parts.push(segment)
+  }
+  return (merged.startsWith('/') ? '/' : '') + parts.join(separator)
+}
+
+function scrollToAnchor(id: string): void {
+  if (!id) return
+  const target = document.getElementById(id)
+  if (target && article.contains(target)) target.scrollIntoView({ block: 'start' })
+}
+
+function updateHistoryUi(): void {
+  backButton.hidden = history.length === 0
+}
+
+function navigateTo(path: string, anchor = ''): void {
+  if (currentPath && currentPath !== path) {
+    history.push(currentPath)
+    if (history.length > 50) history.shift()
+    updateHistoryUi()
+  }
+  void openFile(path, anchor)
+}
+
+function goBack(): void {
+  const previous = history.pop()
+  updateHistoryUi()
+  if (previous) void openFile(previous)
 }
 
 async function pickFile(): Promise<void> {
@@ -167,22 +218,70 @@ void getCurrentWebview().onDragDropEvent((event) => {
 
 document.querySelector('#open-btn')!.addEventListener('click', () => void pickFile())
 document.querySelector('#empty-open')!.addEventListener('click', () => void pickFile())
+backButton.addEventListener('click', goBack)
 reloadButton.addEventListener('click', () => {
   if (currentPath) void openFile(currentPath)
 })
 
+/**
+ * Links stay inside the viewer: local Markdown files open in place, other local files go to the
+ * system handler, and nothing is ever allowed to navigate the webview away from the app.
+ */
 article.addEventListener('click', (event) => {
-  const target = event.target as Element
-  const link = target.closest('a')
+  const link = (event.target as Element).closest('a')
   if (!link) return
   const href = link.getAttribute('href') ?? ''
+  if (!href) return
+
   if (/^https?:\/\//i.test(href)) {
     event.preventDefault()
     void openUrl(href)
+    return
+  }
+
+  if (href.startsWith('#')) {
+    event.preventDefault()
+    scrollToAnchor(href.slice(1))
+    return
+  }
+
+  // Any other scheme (mailto:, obsidian:, …) is none of the viewer's business.
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')) {
+    if (/^mailto:/i.test(href)) {
+      event.preventDefault()
+      void openUrl(href)
+    }
+    return
+  }
+
+  event.preventDefault()
+  const [rawTarget, anchor = ''] = href.split('#')
+  const pathPart = rawTarget.split('?')[0]
+  if (!pathPart) {
+    scrollToAnchor(anchor)
+    return
+  }
+
+  let decoded = pathPart
+  try {
+    decoded = decodeURIComponent(pathPart)
+  } catch {
+    /* keep the path as written */
+  }
+  const absolute = resolveRelativePath(currentBaseDir, decoded)
+  if (/\.(?:md|markdown|mdown|mkd|txt)$/i.test(decoded)) {
+    navigateTo(absolute, anchor)
+  } else {
+    void openUrl(`file://${encodeURI(absolute)}`)
   }
 })
 
 window.addEventListener('keydown', (event) => {
+  if (event.altKey && event.key === 'ArrowLeft') {
+    event.preventDefault()
+    goBack()
+    return
+  }
   if (!(event.metaKey || event.ctrlKey)) return
   const key = event.key.toLowerCase()
   if (key === 'o') {
@@ -191,6 +290,9 @@ window.addEventListener('keydown', (event) => {
   } else if (key === 'r' && currentPath) {
     event.preventDefault()
     void openFile(currentPath)
+  } else if (key === '[') {
+    event.preventDefault()
+    goBack()
   }
 })
 
