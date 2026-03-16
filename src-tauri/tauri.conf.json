@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Markdown View",
+  "productName": "Markdown Zen",
   "version": "0.1.0",
-  "identifier": "com.garrett.markdown-view",
+  "identifier": "com.garrett.markdown-zen",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Markdown View",
+        "title": "Markdown Zen",
         "width": 960,
         "height": 680,
         "minWidth": 480,

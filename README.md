@@ -1,49 +1,65 @@
-# Markdown View
+# Markdown Zen
 
-基于 Tauri 2 的极简 Markdown 桌面查看器。只读，不含编辑功能。界面克制，启动路径短；渲染层按需加载重型依赖，打开普通文档时不加载 Mermaid / KaTeX / 代码高亮。
+A quiet, read-only Markdown viewer for the desktop, built with Tauri 2 and Rust.
 
-## 支持
+Most Markdown apps are editors that happen to preview. Markdown Zen is the opposite: it opens a file and
+gets out of the way. There is no editing, no sidebar, no plugin system — just your text on a calm page,
+with every piece of chrome fading out of sight until you reach for it.
 
-- CommonMark + GFM：表格、任务列表、删除线、自动链接、脚注
-- fenced 代码块（highlight.js common 语言集，按需加载）
-- `$行内$` 与 `$$块级$$` 数学公式（KaTeX，按需加载）
-- `mermaid` 代码块（Mermaid 12，按需加载）
-- 标题锚点、原始 HTML、相对路径本地图片
-- 拖放打开、工具栏打开、`⌘/Ctrl+O`、`⌘/Ctrl+R` 重新载入
-- 命令行传入文件路径直接打开
+`markdown` · `markdown-viewer` · `tauri` · `rust` · `desktop-app` · `macos` · `gfm` · `katex` · `mermaid`
 
-## 界面
+## Why another viewer
 
-界面按 zen 阅读模式设计：除了正文，任何东西都不常驻。
+- **Reading, not writing.** No editor to misclick, no accidental saves, no split pane to manage.
+- **The chrome is a hover state.** The toolbar floats over the text and only fades in when the pointer
+  reaches the top edge; the filename lives in the window title, so nothing is lost when it hides.
+- **Typography first.** A 704px measure at 16px/1.78, headings without rules, tables reduced to hairline
+  rows, scrollbars that only appear while scrolling.
+- **Fast to open.** Heavy renderers (KaTeX, Mermaid, highlight.js) load on demand; a plain document never
+  pays for them.
+- **Light and dark.** The palette follows the system appearance, including the Mermaid theme.
 
-- 顶栏浮在正文之上，不占布局；鼠标移到窗口顶部 64px 内才淡入，离开后自动隐去，打开文件时短暂显示文件名。文件名同时写在窗口标题栏，所以隐去后不会丢失上下文。
-- 版心 704px，正文 16px / 行高 1.78；标题不再使用下划线，段落只靠留白分层；底部预留 34vh 空白，读到末尾自然收束。
-- 表格只用横线，去掉竖线和斑马纹；分割线缩成 44px 居中的短线。
-- 滚动条默认隐身，鼠标悬停或正在滚动时才出现。
-- 跟随系统浅色 / 深色，Mermaid 主题同步切换（`neutral` / `dark`）。
-- 代码高亮使用低饱和的六色配色，避免大片彩色色块抢视线。
+## Features
 
-## 开发
+- CommonMark + GFM: tables, task lists, strikethrough, autolinks, footnotes
+- Fenced code blocks with highlight.js (common languages, loaded on demand)
+- `$inline$` and `$$block$$` math via KaTeX (loaded on demand)
+- `mermaid` code blocks rendered as diagrams (Mermaid 12, loaded on demand)
+- Heading anchors, raw HTML, and relative local images
+- Open by drag and drop, by toolbar, with `⌘/Ctrl+O`, and reload with `⌘/Ctrl+R`
+- Open a file directly from the command line
+- Read-only by design: external `http(s)` links open in the default browser
+
+## Interface
+
+The UI is built like a zen reading mode: nothing persists except the text.
+
+- The toolbar sits above the text without taking layout space. It fades in when the pointer enters the
+  top 64px, fades out when it leaves, and shows the filename briefly after opening a file.
+- 704px measure, 16px body at 1.78 line height; 34vh of trailing whitespace so long documents end softly.
+- Tables use horizontal hairlines only; the thematic break shrinks to a 44px centred rule.
+- Scrollbars stay invisible until the scroller is hovered or moving.
+- Syntax highlighting uses a restrained six-colour palette instead of a full rainbow.
+
+## Development
 
 ```bash
 npm install
 npm run tauri dev
 ```
 
-## 构建
+## Build
 
 ```bash
 npm run tauri build
 ```
 
-产物位于 `src-tauri/target/release/bundle/`。
+Artifacts land in `src-tauri/target/release/bundle/`.
 
-## 使用
+## Usage
 
 ```bash
-open target/release/bundle/macos/Markdown\ View.app  # 构建后
-# 或启动时直接打开文件
-./src-tauri/target/release/markdown-view /path/to/file.md
+open target/release/bundle/macos/Markdown\ Zen.app  # after building
+# or open a file on launch
+./src-tauri/target/release/markdown-zen /path/to/file.md
 ```
-
-外部 http(s) 链接会用系统默认浏览器打开。

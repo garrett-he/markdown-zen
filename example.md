@@ -1,4 +1,4 @@
-# Markdown View 示例
+# Markdown Zen 示例
 
 一个用来验证渲染能力的示例文档。
 
@@ -29,7 +29,7 @@
 
 ```rust
 fn main() {
-    let name = "markdown-view";
+    let name = "markdown-zen";
     println!("hello, {name}");
 }
 ```

@@ -123,7 +123,7 @@ async function openFile(path: string): Promise<void> {
       scheduleHideChrome(2000)
     }
     document.title = doc.name
-    void getCurrentWindow().setTitle(`${doc.name} — Markdown View`)
+    void getCurrentWindow().setTitle(`${doc.name} — Markdown Zen`)
     currentPath = path
     content.scrollTop = 0
 

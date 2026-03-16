@@ -67,7 +67,7 @@ pub fn run() {
         .manage(pending_for_command)
         .invoke_handler(tauri::generate_handler![read_markdown, initial_file])
         .build(tauri::generate_context!())
-        .expect("error while building markdown-view")
+        .expect("error while building markdown-zen")
         .run(move |app: &tauri::AppHandle<tauri::Wry>, event| {
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Opened { urls } = event {
