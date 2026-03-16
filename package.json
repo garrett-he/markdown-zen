@@ -1,8 +1,36 @@
 {
   "name": "markdown-zen",
-  "private": true,
   "version": "0.1.0",
+  "private": true,
+  "description": "A quiet, read-only Markdown viewer for the desktop, built with Tauri 2.",
+  "keywords": [
+    "markdown",
+    "markdown-viewer",
+    "tauri",
+    "tauri-app",
+    "rust",
+    "desktop-app",
+    "macos",
+    "gfm",
+    "katex",
+    "mermaid",
+    "zen",
+    "minimal"
+  ],
+  "homepage": "https://github.com/garrett-he/markdown-zen#readme",
+  "bugs": {
+    "url": "https://github.com/garrett-he/markdown-zen/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/garrett-he/markdown-zen.git"
+  },
+  "author": "Garrett HE <garrett.he@outlook.com>",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
