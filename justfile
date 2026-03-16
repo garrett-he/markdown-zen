@@ -18,7 +18,6 @@ check:
 install:
     npm install
 
-# 从 assets/icon.svg 重新生成图标（macOS 需 sips）
+# 从 assets/icon.svg 重新生成全套图标
 icon:
-    sips -s format png -Z 1024 assets/icon.svg --out /tmp/icon-source.png
-    npx tauri icon /tmp/icon-source.png
+    npx tauri icon assets/icon.svg

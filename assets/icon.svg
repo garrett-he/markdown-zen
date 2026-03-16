@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- macOS app icon: 1024x1024 canvas, 824x824 body at (100,100), 100px transparent padding on all sides -->
-  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="#1C1F23"/>
-  <g transform="translate(100,100) scale(1.609375)">
-    <path d="M160 136h128l64 64v176a24 24 0 0 1-24 24H160a24 24 0 0 1-24-24V160a24 24 0 0 1 24-24z" fill="none" stroke="#F5F5F5" stroke-width="22" stroke-linejoin="round"/>
-    <path d="M288 136v64h64" fill="none" stroke="#F5F5F5" stroke-width="22" stroke-linejoin="round"/>
-    <path d="M184 264h144M184 312h104" stroke="#F5F5F5" stroke-width="20" stroke-linecap="round"/>
-  </g>
+  <!-- macOS icon grid: 1024 canvas, 824 body at (100,100), 100px transparent padding on all sides. -->
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCFBF8" />
+      <stop offset="1" stop-color="#EFECE5" />
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185.4" fill="url(#paper)" />
+  <!-- Enso: one unclosed ring with a 30 degree gap just right of the top. -->
+  <path d="M643 285.1A262 262 0 1 1 512 250" fill="none" stroke="#1B1E22" stroke-width="50" stroke-linecap="round" />
 </svg>
