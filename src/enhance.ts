@@ -23,7 +23,7 @@ function loadMermaid(): Promise<MermaidModule> {
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
-        theme: 'neutral',
+        theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral',
         fontFamily: 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
       })
       return mermaid
@@ -78,7 +78,7 @@ async function hydrateMermaid(root: HTMLElement): Promise<void> {
       node.classList.add('mermaid-rendered')
     } catch {
       const pre = node.querySelector('pre')
-      if (pre) pre.dataset.error = '图表渲染失败'
+      if (pre) pre.dataset.error = 'Diagram failed to render'
     }
   }
 }
@@ -102,16 +102,16 @@ async function hydrateCode(root: HTMLElement): Promise<void> {
       const button = document.createElement('button')
       button.className = 'copy-btn'
       button.type = 'button'
-      button.textContent = '复制'
+      button.textContent = 'Copy'
       button.addEventListener('click', async (event) => {
         event.stopPropagation()
         try {
           await navigator.clipboard.writeText(code.textContent ?? '')
-          button.textContent = '已复制'
+          button.textContent = 'Copied'
         } catch {
-          button.textContent = '失败'
+          button.textContent = 'Failed'
         }
-        window.setTimeout(() => (button.textContent = '复制'), 1200)
+        window.setTimeout(() => (button.textContent = 'Copy'), 1200)
       })
       pre.appendChild(button)
     }

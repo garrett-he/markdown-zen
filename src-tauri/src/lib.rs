@@ -21,9 +21,9 @@ type PendingFiles = Arc<Mutex<Vec<String>>>;
 fn read_markdown(path: String) -> Result<MarkdownDocument, String> {
     let file = PathBuf::from(&path);
     if !file.is_file() {
-        return Err(format!("不是文件: {path}"));
+        return Err(format!("Not a file: {path}"));
     }
-    let content = fs::read_to_string(&file).map_err(|e| format!("读取失败: {e}"))?;
+    let content = fs::read_to_string(&file).map_err(|e| format!("Failed to read file: {e}"))?;
     Ok(MarkdownDocument {
         content,
         base_dir: file

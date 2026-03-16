@@ -20,12 +20,62 @@ interface MarkdownDocument {
 const content = document.querySelector<HTMLElement>('#content')!
 const article = document.querySelector<HTMLElement>('#article')!
 const empty = document.querySelector<HTMLElement>('#empty')!
+const toolbar = document.querySelector<HTMLElement>('.toolbar')!
 const fileName = document.querySelector<HTMLElement>('#file-name')!
 const reloadButton = document.querySelector<HTMLButtonElement>('#reload-btn')!
 const dropOverlay = document.querySelector<HTMLElement>('#drop-overlay')!
 
 let currentPath: string | null = null
 let generation = 0
+
+// The toolbar is chrome, not layout: it fades in near the top edge and gets out of the way again.
+const CHROME_ZONE = 64
+let hideTimer = 0
+let pointerAtTop = false
+
+function pinChrome(): void {
+  window.clearTimeout(hideTimer)
+  toolbar.classList.add('is-visible')
+}
+
+function scheduleHideChrome(delay = 1200): void {
+  window.clearTimeout(hideTimer)
+  hideTimer = window.setTimeout(() => {
+    if (pointerAtTop || toolbar.contains(document.activeElement)) return
+    toolbar.classList.remove('is-visible')
+  }, delay)
+}
+
+window.addEventListener('mousemove', (event) => {
+  if (event.clientY <= CHROME_ZONE) {
+    pointerAtTop = true
+    pinChrome()
+  } else if (pointerAtTop) {
+    pointerAtTop = false
+    scheduleHideChrome(400)
+  }
+})
+
+window.addEventListener('blur', () => {
+  pointerAtTop = false
+  window.clearTimeout(hideTimer)
+  toolbar.classList.remove('is-visible')
+})
+
+toolbar.addEventListener('focusin', pinChrome)
+toolbar.addEventListener('focusout', () => scheduleHideChrome(400))
+
+// Reveal the scrollbar only while the view is actually moving.
+let scrollTimer = 0
+content.addEventListener(
+  'scroll',
+  () => {
+    content.classList.add('is-scrolling')
+    window.clearTimeout(scrollTimer)
+    scrollTimer = window.setTimeout(() => content.classList.remove('is-scrolling'), 700)
+  },
+  { passive: true },
+)
 
 function resolveImages(root: HTMLElement, baseDir: string): void {
   const separator = baseDir.includes('\\') ? '\\' : '/'
@@ -67,6 +117,11 @@ async function openFile(path: string): Promise<void> {
     empty.hidden = true
     reloadButton.hidden = false
     fileName.textContent = doc.name
+    toolbar.classList.add('has-file')
+    if (!pointerAtTop) {
+      pinChrome()
+      scheduleHideChrome(2000)
+    }
     document.title = doc.name
     void getCurrentWindow().setTitle(`${doc.name} — Markdown View`)
     currentPath = path
