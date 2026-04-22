@@ -6,8 +6,9 @@
 
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/Rust-1.77+-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)](https://www.apple.com/macos)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)](#安装)
 [![Homebrew Cask](https://img.shields.io/badge/Homebrew-cask-FBB040?logo=homebrew&logoColor=white)](https://github.com/garrett-he/homebrew-tap)
+[![Scoop](https://img.shields.io/badge/Scoop-bucket-7B3FE4?logo=scoop&logoColor=white)](https://github.com/garrett-he/scoop-bucket)
 
 大多数 Markdown 应用本质上是编辑器顺手带了个预览。Markdown Zen 正好相反：没有编辑器，没有侧边栏，
 没有插件系统，也没有保存按钮——只有文档本身，摊在一个不打扰你的页面上，界面元素全部退场，只在你去够它
@@ -41,12 +42,25 @@
 
 ## 安装
 
+**macOS**，通过 Homebrew：
+
 ```bash
 brew install --cask garrett-he/tap/markdown-zen
 ```
 
 cask 定义在 [garrett-he/homebrew-tap](https://github.com/garrett-he/homebrew-tap)。也可以从
 [Releases](https://github.com/garrett-he/markdown-zen/releases) 下载 `.dmg`，把应用拖进「应用程序」。
+
+**Windows**，通过 Scoop：
+
+```powershell
+scoop bucket add garrett-he https://github.com/garrett-he/scoop-bucket
+scoop install garrett-he/markdown-zen
+```
+
+manifest 定义在 [garrett-he/scoop-bucket](https://github.com/garrett-he/scoop-bucket)。也可以从
+[Releases](https://github.com/garrett-he/markdown-zen/releases) 下载免安装的 `.exe` 直接运行；需要
+WebView2，Windows 10 与 11 已自带。
 
 ### 从源码构建
 
@@ -65,6 +79,7 @@ npm run tauri build   # 产物在 src-tauri/target/release/bundle/
 ```bash
 open "target/release/bundle/macos/Markdown Zen.app"
 ./src-tauri/target/release/markdown-zen /path/to/file.md   # 启动时打开文件
+markdown-zen C:\path\to\file.md                            # 同上，Windows 下
 ```
 
 也可以把文件拖进窗口，或用下面的按钮与快捷键。

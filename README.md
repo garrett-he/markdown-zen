@@ -6,8 +6,9 @@
 
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white)](https://tauri.app)
 [![Rust](https://img.shields.io/badge/Rust-1.77+-000000?logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![Platform](https://img.shields.io/badge/platform-macOS-lightgrey)](https://www.apple.com/macos)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)](#install)
 [![Homebrew Cask](https://img.shields.io/badge/Homebrew-cask-FBB040?logo=homebrew&logoColor=white)](https://github.com/garrett-he/homebrew-tap)
+[![Scoop](https://img.shields.io/badge/Scoop-bucket-7B3FE4?logo=scoop&logoColor=white)](https://github.com/garrett-he/scoop-bucket)
 
 Most Markdown apps are editors that happen to render a preview. Markdown Zen is the opposite. It has no
 editor, no sidebar, no plugin system and no save button — just the document, laid out on a page that stays
@@ -44,6 +45,8 @@ The interface is built as a zen reading mode. Nothing persists except the text.
 
 ## Install
 
+**macOS**, through Homebrew:
+
 ```bash
 brew install --cask garrett-he/tap/markdown-zen
 ```
@@ -51,6 +54,17 @@ brew install --cask garrett-he/tap/markdown-zen
 The cask lives in [garrett-he/homebrew-tap](https://github.com/garrett-he/homebrew-tap). You can also grab
 the `.dmg` from [Releases](https://github.com/garrett-he/markdown-zen/releases) and drag the app into
 `/Applications`.
+
+**Windows**, through Scoop:
+
+```powershell
+scoop bucket add garrett-he https://github.com/garrett-he/scoop-bucket
+scoop install garrett-he/markdown-zen
+```
+
+The manifest lives in [garrett-he/scoop-bucket](https://github.com/garrett-he/scoop-bucket). You can also
+grab the portable `.exe` from [Releases](https://github.com/garrett-he/markdown-zen/releases) and run it
+from anywhere; it needs WebView2, which Windows 10 and 11 already ship with.
 
 ### From source
 
@@ -70,6 +84,7 @@ The same commands are wrapped as `just dev`, `just build` and `just check` if yo
 ```bash
 open "target/release/bundle/macos/Markdown Zen.app"
 ./src-tauri/target/release/markdown-zen /path/to/file.md   # open a file on launch
+markdown-zen C:\path\to\file.md                            # same, on Windows
 ```
 
 Drag a file onto the window, or use the buttons and shortcuts below.
