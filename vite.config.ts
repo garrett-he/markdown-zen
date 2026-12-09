@@ -5,6 +5,10 @@ export default defineConfig({
   server: {
     port: 1420,
     strictPort: true,
+    // Rust build artifacts change on every compile; watching them locks the DLLs on Windows.
+    watch: {
+      ignored: ['**/src-tauri/**'],
+    },
   },
   envPrefix: ['VITE_', 'TAURI_'],
   build: {
