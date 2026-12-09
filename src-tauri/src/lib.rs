@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use serde::Serialize;
+#[cfg(target_os = "macos")]
 use tauri::Emitter;
 
 #[derive(Debug, Clone, Serialize)]
