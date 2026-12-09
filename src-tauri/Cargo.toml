@@ -1,6 +1,6 @@
 [package]
 name = "markdown-zen"
-version = "0.1.0"
+version = "0.2.0"
 description = "A quiet, read-only Markdown viewer"
 authors = ["Garrett HE <garrett.he@outlook.com>"]
 edition = "2021"
