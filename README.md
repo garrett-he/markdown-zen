@@ -27,6 +27,7 @@ document actually needs them.
 - `mermaid` code blocks rendered as diagrams with Mermaid 12
 - Heading anchors, raw HTML and relative local images
 - Relative links between local Markdown files open in place, with back navigation
+- In-document search with `⌘F` / `Ctrl+F`, match counts and keyboard stepping
 - Read-only by design: external links open in the system browser
 
 ## Design
@@ -92,6 +93,7 @@ Drag a file onto the window, or use the buttons and shortcuts below.
 | Shortcut | Action |
 | --- | --- |
 | `⌘O` / `Ctrl+O` | Open a file |
+| `⌘F` / `Ctrl+F` | Find in the current document |
 | `⌘R` / `Ctrl+R` | Reload the current file |
 | `⌘[` / `Alt+←` | Go back to the previous document |
 

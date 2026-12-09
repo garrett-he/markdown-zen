@@ -9,6 +9,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 
 import { renderMarkdown } from './markdown'
 import { enhance } from './enhance'
+import { initFind } from './find'
 
 interface MarkdownDocument {
   content: string
@@ -25,6 +26,8 @@ const fileName = document.querySelector<HTMLElement>('#file-name')!
 const reloadButton = document.querySelector<HTMLButtonElement>('#reload-btn')!
 const backButton = document.querySelector<HTMLButtonElement>('#back-btn')!
 const dropOverlay = document.querySelector<HTMLElement>('#drop-overlay')!
+
+const find = initFind(article)
 
 let currentPath: string | null = null
 let currentBaseDir = ''
@@ -46,7 +49,7 @@ function pinChrome(): void {
 function scheduleHideChrome(delay = 1200): void {
   window.clearTimeout(hideTimer)
   hideTimer = window.setTimeout(() => {
-    if (pointerAtTop || toolbar.contains(document.activeElement)) return
+    if (pointerAtTop || toolbar.contains(document.activeElement) || find.isOpen()) return
     toolbar.classList.remove('is-visible')
   }, delay)
 }
@@ -64,7 +67,7 @@ window.addEventListener('mousemove', (event) => {
 window.addEventListener('blur', () => {
   pointerAtTop = false
   window.clearTimeout(hideTimer)
-  toolbar.classList.remove('is-visible')
+  if (!find.isOpen()) toolbar.classList.remove('is-visible')
 })
 
 toolbar.addEventListener('focusin', pinChrome)
@@ -152,6 +155,7 @@ async function openFile(path: string, anchor = ''): Promise<void> {
     if (token !== generation) return
     if (anchor) scrollToAnchor(anchor)
     else content.scrollTop = 0
+    find.refresh()
   } catch (error) {
     showError(error instanceof Error ? error.message : String(error))
   }
@@ -291,7 +295,19 @@ article.addEventListener('click', (event) => {
   }
 })
 
+/** Text selected in the document, so opening find starts from what the reader already highlighted. */
+function selectionSeed(): string {
+  const selection = window.getSelection()
+  if (!selection || selection.isCollapsed || !article.contains(selection.anchorNode)) return ''
+  return selection.toString().replace(/\s+/g, ' ').trim()
+}
+
 window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && find.isOpen()) {
+    event.preventDefault()
+    find.close()
+    return
+  }
   if (event.altKey && event.key === 'ArrowLeft') {
     event.preventDefault()
     goBack()
@@ -302,6 +318,10 @@ window.addEventListener('keydown', (event) => {
   if (key === 'o') {
     event.preventDefault()
     void pickFile()
+  } else if (key === 'f') {
+    event.preventDefault()
+    pinChrome()
+    find.open(selectionSeed())
   } else if (key === 'r' && currentPath) {
     event.preventDefault()
     void openFile(currentPath)
